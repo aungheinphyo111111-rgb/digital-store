@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><div class="eyebrow">YOUR DIGITAL MARKETPLACE</div><h1>Everything digital.<br><span>One trusted store.</span></h1><p>VPS packages, TikTok promotion services and digital account listings — all in one place.</p><a class="btn" href="#products">Explore products →</a></section>
+<div class="section-head" id="products"><div><div class="eyebrow">OUR CATALOG</div><h2>Featured products</h2></div><span class="muted">{{ products|length }} items</span></div>
+<div class="grid">{% for p in products %}<article class="product"><div class="product-icon">{% if p.category=='VPS' %}☁{% elif p.category=='TikTok Boost' %}◉{% else %}▣{% endif %}</div><div class="tag">{{ p.category }}</div><h3>{{ p.name }}</h3><p>{{ p.description }}</p><div class="price">{{ "{:,}".format(p.price) }} <small>MMK</small></div><a class="btn full" href="/product/{{ p.id }}">View product</a></article>{% else %}<p>No products listed yet.</p>{% endfor %}</div>
+{% endblock %}
